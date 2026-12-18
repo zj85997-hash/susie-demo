@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#153e35">
+<meta name="description" content="体验 Susie 的家庭成长工作台，查看今日跟进、回应复盘和安排视频号内容。仅使用虚构资料。">
+<title>Susie · 家庭成长工作台</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.65 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #203e36;
+  background: #f7f7f2;
+  --ink: #1b5145;
+  --muted: #63796f;
+  --edge: #e1e7de;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 550;
+}
+button:hover,
+button:focus-visible,
+.soft {
+  background: #eaf1e9;
+}
+button:disabled {
+  opacity: 0.6;
+}
+.primary {
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+}
+.primary:hover,
+.primary:focus-visible {
+  background: #316e5c;
+}
+.danger,
+[role='alert'] {
+  color: #a33820;
+  background: #fff0e6;
+  padding: 10px;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 224px;
+  background: #153e35;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 22px;
+}
+.logo {
+  padding: 0 14px 48px;
+}
+.logo b {
+  font:
+    italic 48px/1 Georgia,
+    serif;
+  letter-spacing: -2px;
+}
+.logo small {
+  display: block;
+  letter-spacing: 3px;
+  margin-top: 9px;
+}
+aside small,
+aside button {
+  color: #cee0d6;
+}
+nav {
+  display: grid;
+  gap: 8px;
+}
+nav button {
+  text-align: left;
+  padding: 13px 16px;
+  letter-spacing: 1px;
+  font-size: 15px;
+}
+nav button:before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #a4c2b3;
+  border-radius: 50%;
+  margin-right: 14px;
+  vertical-align: 2px;
+}
+nav .selected:before {
+  background: #ebbb82;
+  border-color: #ebbb82;
+}
+aside button:hover,
+aside button:focus-visible,
+.selected {
+  background: #ffffff18;
+  color: white;
+}
+.identity,
+header,
+footer,
+.bar,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.identity {
+  margin-top: auto;
+  border-top: 1px solid #ffffff30;
+  padding: 18px 5px 0;
+}
+main {
+  max-width: 1440px;
+  margin-left: 224px;
+  padding: 26px clamp(22px, 4vw, 72px) 60px;
+}
+main > header {
+  margin-bottom: 20px;
+}
+main > header strong {
+  font-size: 17px;
+}
+main > header button {
+  border: 1px solid #d9e2d8;
+  background: white;
+}
+small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.hero {
+  position: relative;
+  background: #e9eddd;
+  border-radius: 21px;
+  padding: 29px 32px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  z-index: -1;
+}
+.hero p {
+  color: #4a6656;
+  margin-bottom: 16px;
+}
+h1 {
+  font:
+    600 clamp(27px, 2.6vw, 40px) / 1.45 'Songti SC',
+    'STSong',
+    serif;
+  margin: 7px 0;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+h3 {
+  font-size: 16px;
+  margin: 18px 0 8px;
+}
+.metrics,
+.columns,
+.pair {
+  display: grid;
+  gap: 18px;
+}
+.metrics {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0;
+}
+.metrics button,
+section,
+dialog {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  box-shadow: 0 3px 8px #163e3503;
+}
+.metrics button {
+  text-align: left;
+  padding: 16px 22px;
+}
+.metrics button:hover {
+  border-color: #729688;
+}
+.metrics b {
+  display: block;
+  font:
+    500 31px/1.45 Georgia,
+    serif;
+}
+.columns {
+  grid-template-columns: 1.25fr 1fr;
+}
+.columns > div,
+.pair > * {
+  min-width: 0;
+}
+section {
+  margin-bottom: 18px;
+  padding: 20px 23px;
+}
+section header {
+  margin-bottom: 10px;
+  min-height: 36px;
+}
+.row {
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  padding: 15px 0;
+  border-top: 1px solid #edf0ea;
+}
+.row:hover {
+  background: #f7faf7;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #e4eee5;
+  color: #345b47;
+  font:
+    18px Georgia,
+    serif;
+  border-radius: 50%;
+  flex: none;
+}
+.row:nth-of-type(2n) .avatar {
+  background: #f7ecdc;
+  color: #95623b;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.grow small,
+.grow strong {
+  display: block;
+}
+.grow strong {
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+i {
+  font: 22px Georgia;
+  color: #77998c;
+}
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 4px 10px;
+  color: #306652;
+  background: #e7f1e9;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.warm {
+  background: #f9efdb;
+  color: #8d5922;
+}
+.hot {
+  background: #fbe8e2;
+  color: #aa4024;
+}
+p,
+article {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #4f655e;
+  margin: 10px 0 15px;
+}
+article,
+.notice {
+  background: #f6f8f3;
+  padding: 16px;
+  border-radius: 11px;
+  margin: 14px 0;
+  line-height: 1.9;
+}
+.empty {
+  text-align: center;
+  font-size: 14px;
+  padding: 22px 0;
+  color: var(--muted);
+}
+.pair {
+  grid-template-columns: 1fr 1fr;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin: 10px 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  padding: 10px;
+  background: white;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #d2dfd7;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+input[type='checkbox'] {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  accent-color: #24614e;
+  vertical-align: middle;
+  margin: 0 10px 0 0;
+}
+.tick,
+details {
+  padding: 9px 0;
+}
+details {
+  border-bottom: 1px solid var(--edge);
+}
+.bar {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 14px 0;
+}
+footer {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+dialog {
+  width: min(630px, 96vw);
+  max-height: 91dvh;
+  color: inherit;
+  padding: 0 26px 25px;
+}
+dialog header {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 16px;
+  padding: 16px 0;
+  z-index: 2;
+}
+dialog::backdrop {
+  background: #112f28a8;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  background: #123c33;
+  color: #fff;
+  padding: 13px 22px;
+  transition: opacity 0.2s;
+}
+#toast.show {
+  opacity: 1;
+}
+.login {
+  max-width: 540px;
+  margin: 4vh auto;
+  padding: 18px;
+}
+.login .logo {
+  padding: 0 0 22px;
+}
+.login .hero {
+  margin-bottom: 14px;
+}
+.login .scene {
+  height: 77%;
+}
+@media (max-width: 1120px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scene {
+    height: auto;
+    width: 52%;
+  }
+  .metrics {
+    gap: 10px;
+  }
+  .metrics button {
+    padding: 12px;
+  }
+  .row {
+    gap: 7px;
+  }
+  section {
+    padding: 17px;
+  }
+}
+@media (max-width: 940px) {
+  aside {
+    position: static;
+    width: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .logo {
+    padding: 0;
+  }
+  .logo b {
+    font-size: 34px;
+  }
+  .logo small {
+    display: none;
+  }
+  .identity {
+    grid-row: 1;
+    grid-column: 2;
+    padding: 0;
+    border: 0;
+  }
+  nav {
+    grid-column: span 2;
+    display: flex;
+    overflow: auto;
+    gap: 3px;
+  }
+  nav button {
+    font-size: 14px;
+    padding: 8px 10px;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  nav button:before {
+    display: none;
+  }
+  main {
+    margin: 0;
+    padding: 16px;
+  }
+  main > header {
+    margin: 0 0 14px;
+  }
+}
+@media (max-width: 720px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    margin: 14px 0;
+  }
+  .columns {
+    display: block;
+  }
+  .hero {
+    padding: 20px;
+  }
+  .hero p {
+    max-width: 72%;
+    font-size: 14px;
+  }
+  .scene {
+    width: 53%;
+  }
+  .login .scene {
+    width: 40%;
+  }
+  .metrics b {
+    font-size: 26px;
+  }
+  dialog {
+    padding: 0 15px 18px;
+  }
+  .pair {
+    gap: 9px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    padding: 8px;
+  }
+  main > header small {
+    font-size: 11px;
+  }
+  main > header button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .tag {
+    padding: 4px 7px;
+  }
+  .row i {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  nav button {
+    padding: 7px 0;
+    font-size: 14px;
+    text-align: center;
+  }
+  aside {
+    padding: 10px 7px 5px;
+  }
+  .logo {
+    padding-left: 9px;
+  }
+  main > header {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+dialog:not([open]) {display:none}
+dialog[open] {position:fixed; inset:0; overflow-y:auto; margin:auto; max-height:90vh; max-height:90dvh; overscroll-behavior:contain; z-index:10}
+select {
+  appearance:none;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23245c4d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  padding-right:32px;
+}
+.row small,.tag,.metrics small{font-size:14px}
+button {touch-action:manipulation}
+@media(max-width:720px) {
+  nav button, .identity button, .bar button, footer button, dialog header button {min-height:44px}
+  dialog[open] {max-width:96vw;width:96vw; padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  input[type=date] {appearance:none; min-height:44px}
+  .bar {gap:7px}
+  main>header small {font-size:12px}
+  .hero p {max-width:82%}
+  .metrics button {min-width:0}
+  .metrics small {font-size:13px}
+  header h2 {overflow-wrap:anywhere;min-width:0}
+  header button {flex:none}
+}
+@media(max-width:375px){
+  dialog .pair{grid-template-columns:1fr;gap:0}
+  main {padding:12px}
+  main>header strong{font-size:15px}
+  main>header{gap:2px}
+}
+</style>
+</head>
+<body><div id="root"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script type="module">
+const DEMO=true;
+const cloneValue = globalThis.structuredClone ?? ((value) => JSON.parse(JSON.stringify(value)));
+// Browser demo and local service use the same rules. The service is authoritative.
+const topics = ['自我关系', '亲密关系', '亲子成长', '财富关系'];
+const phases = ['初识', '待评估', '陪跑中', '暂停', '结项', '转介'];
+const channels = ['转介绍', '微信视频号', '公众号', '读书会', '社群', '抖音', '其他'];
+const actions = [
+  '询问意愿',
+  '约初谈',
+  '确认时间',
+  '收复盘',
+  '周回看',
+  '阶段回顾',
+  '续期沟通',
+  '转介确认',
+];
+const stages = ['草稿', '待审核', '已核准', '已发布'];
+const day = (d = new Date()) => new Date(+d + 8 * 3600000).toISOString().slice(0, 10);
+const add = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10);
+const live = (f) => f.consent && phases.slice(0, 3).includes(f.phase);
+const active = (f) => live(f) && f.phase === '陪跑中';
+const blank = () => ({
+  rev: 0,
+  cap: 8,
+  families: [],
+  posts: [],
+  library: [],
+  checks: [],
+  log: [],
+});
+function view(db, role) {
+  if (role === '教练') return cloneValue(db);
+  if (role !== '助理') throw Error('请重新登录');
+  return {
+    ...cloneValue(db),
+    families: db.families.map(({ notes, ...other }) => cloneValue(other)),
+    log: [],
+  };
+}
+function queues(db, today) {
+  const all = db.families.filter(live).sort((a, b) => a.next.localeCompare(b.next));
+  const running = all.filter(active);
+  return {
+    running,
+    due: all.filter((f) => f.next <= today),
+    pending: running.filter((f) => f.pending),
+    ending: running.filter((f) => f.end <= add(today, 7)).sort((a, b) => a.end.localeCompare(b.end)),
+    review: db.posts.filter((p) => p.stage === '待审核'),
+  };
+}
+function check(ok, msg = '操作不可用') {
+  if (!ok) throw Error(msg);
+}
+function clean(value, max = 80, required = true) {
+  check(typeof value === 'string', '请补全内容');
+  const s = value.trim();
+  check(!required || s, '请填写必填项');
+  check(s.length <= max, '最多可填 ' + max + ' 字');
+  check(!/1[3-9]\d{9}|\d{17}[\dXx]/.test(s.replace(/[\s-]/g, '')), '请移除疑似手机号或证件号');
+  return s;
+}
+function one(value, list) {
+  check(list.includes(value), '选项无效');
+  return value;
+}
+function date(s) {
+  check(
+    typeof s === 'string' &&
+      /^\d{4}-\d\d-\d\d$/.test(s) &&
+      Number.isFinite(Date.parse(s)) &&
+      add(s, 0) === s,
+    '请填写有效日期',
+  );
+  return s;
+}
+function num(v, max, min = 0) {
+  check(
+    /^\d+$/.test(String(v)) && Number.isSafeInteger(+v) && +v >= min && +v <= max,
+    '数字应在 ' + min + ' 到 ' + max + ' 之间',
+  );
+  return +v;
+}
+function change(state, role, x, now = new Date()) {
+  const coach = role === '教练',
+    only = () => check(coach, '仅教练可执行');
+  check(coach || role === '助理', '请登录');
+  check(x.rev === state.rev, '记录已有更新，请刷新后重试');
+  const db = cloneValue(state),
+    today = day(now),
+    id = String(++db.rev);
+  const f = db.families.find((a) => a.id === x.id),
+    p = db.posts.find((a) => a.id === x.id);
+  let event;
+  switch (x.op) {
+    case 'family': {
+      check(!x.id || f);
+      const alias = clean(x.alias, 24),
+        phase = one(x.phase, phases),
+        consent = x.consent === true;
+      check(
+        !db.families.some((a) => a !== f && a.alias.toLowerCase() === alias.toLowerCase()),
+        '该代号已存在',
+      );
+      if (!coach) {
+        check(
+          f && phases.indexOf(f.phase) > 1 ? phase === f.phase : phases.indexOf(phase) < 2,
+          '请交教练判断阶段',
+        );
+        if (f && !f.consent && consent) only();
+        if (f && phases.indexOf(f.phase) > 1)
+          check(alias === f.alias && x.start === f.start && x.end === f.end, '代号和服务期仅教练可改');
+      }
+      const item = f || { id, notes: [], history: [], pending: '', created: today };
+      if (x.post)
+        check(
+          db.posts.some((a) => a.id === x.post && a.stage === '已发布' && a.channel === x.channel),
+          '请确认来源作品与渠道一致',
+        );
+      Object.assign(item, {
+        alias,
+        phase,
+        consent,
+        channel: one(x.channel, channels),
+        post: x.post || '',
+        owner: one(x.owner, ['教练', '助理']),
+        start: x.start ? date(x.start) : '',
+        end: x.end ? date(x.end) : '',
+        next: '',
+        action: '',
+      });
+      if (item.start && item.end) check(item.start <= item.end, '服务结束日不能早于开始日');
+      if (!live(item)) item.pending = '';
+      if (live(item)) {
+        item.next = date(x.next);
+        item.action = one(x.action, actions);
+        if (active(item)) check(item.start && item.end, '在陪家庭需填写起止日');
+      }
+      event = f ? '更新约定' : '新建家庭';
+      item.history.unshift({
+        day: today,
+        text: [event, phase, consent ? item.action : '停止联系', item.next, item.owner]
+          .filter(Boolean)
+          .join(' · '),
+      });
+      if (!f) db.families.push(item);
+      break;
+    }
+    case 'remove':
+      only();
+      check(f);
+      db.families = db.families.filter((a) => a !== f);
+      event = '移除家庭及点评';
+      break;
+    case 'receive':
+      check(f && active(f) && !f.pending);
+      f.pending = today;
+      event = '收到复盘';
+      f.history.unshift({ day: today, text: event });
+      break;
+    case 'reply':
+      only();
+      check(f && active(f) && f.pending);
+      f.notes.unshift({
+        day: today,
+        seen: clean(x.seen, 240),
+        ask: clean(x.ask, 240),
+        step: clean(x.step, 180),
+        minutes: num(x.minutes, 720, 1),
+      });
+      f.pending = '';
+      f.next = date(x.next);
+      check(f.next >= today, '下次回看不能早于今天');
+      f.action = '周回看';
+      f.owner = '教练';
+      event = '完成点评';
+      f.history.unshift({ day: today, text: event + ' · 下次回看 ' + f.next });
+      break;
+    case 'lesson': {
+      only();
+      const old = db.library.find((a) => a.id === x.id);
+      check(!x.id || old);
+      const data = {
+        topic: one(x.topic, topics),
+        title: clean(x.title),
+        source: clean(x.source, 160),
+        practice: clean(x.practice, 1200),
+        updated: today,
+      };
+      if (old) Object.assign(old, data);
+      else db.library.unshift({ id, ...data });
+      event = '维护练习卡';
+      break;
+    }
+    case 'dropLesson':
+      only();
+      check(db.library.some((a) => a.id === x.id));
+      db.library = db.library.filter((a) => a.id !== x.id);
+      event = '删除练习卡';
+      break;
+    case 'post': {
+      check(!x.id || (p && p.stage !== '已发布'), '已发布稿请新建版本');
+      const item = p || { id };
+      Object.assign(item, {
+        title: clean(x.title, 80),
+        channel: one(x.channel, channels.slice(1)),
+        source: clean(x.source, 160, false),
+        script: clean(x.script, 4000, false),
+        planned: date(x.planned),
+        stage: '草稿',
+        approved: '',
+      });
+      if (!p) db.posts.push(item);
+      event = '保存草稿';
+      break;
+    }
+    case 'submit':
+      check(p && p.stage === '草稿' && p.source && p.script, '请补全来源和正文');
+      p.stage = '待审核';
+      event = '送审';
+      break;
+    case 'return':
+      only();
+      check(p && p.stage === '待审核');
+      p.comment = clean(x.comment, 180);
+      p.stage = '草稿';
+      event = '退回修改';
+      break;
+    case 'approve':
+      only();
+      check(p && p.stage === '待审核' && x.checked === true, '请确认授权及隐私复核');
+      check(!/包治|根治|保证治愈|保证疗效|百分百治愈/.test(p.title + p.script), '请删除疗效承诺');
+      p.stage = '已核准';
+      p.approved = today;
+      p.comment = '';
+      event = '核准稿件';
+      break;
+    case 'publish':
+      check(p && p.stage === '已核准' && x.posted === true, '需先审核并在平台手动发布');
+      p.stage = '已发布';
+      p.published = today;
+      event = '登记已发布';
+      break;
+    case 'stats':
+      check(p && p.stage === '已发布');
+      p.stats = {
+        views: num(x.views, 1e9),
+        saves: num(x.saves, 1e9),
+        talks: num(x.talks, 1e7),
+        lesson: clean(x.lesson, 200),
+        at: today,
+      };
+      event = '录入复盘数据';
+      break;
+    case 'limit':
+      only();
+      db.cap = num(x.cap, 500, 1);
+      event = '更新同时在陪上限';
+      break;
+    case 'checks':
+      db.checks = [...new Set(x.items.map((i) => num(i, 7)))];
+      event = '更新起号清单';
+      break;
+    default:
+      throw Error('未知操作');
+  }
+  db.log.unshift({ time: now.toISOString(), role, event });
+  db.log = db.log.slice(0, 300);
+  return db;
+}
+
+const checklist = [
+  '确认公开署名、头像使用权、账号归属和找回人',
+  '视频号名称与简介已由本人确认，公众号信息一致',
+  '选出三篇自有文章，记录原题、日期和改编许可',
+  '确定出镜或配音方式，核实画面、字体和音乐授权',
+  '做一条竖屏样片，用手机检查字幕、音量与封面',
+  '教练已审核首条脚本、画面和评论引导',
+  '备好练习卡，明确回复窗口与助理转交方式',
+  '发布后第 3 天回填数据，约好每周回看时间',
+];
+const cards = [
+  ['爸妈舍不得扔的那把椅子', '代际沟通', ''],
+  ['回到家，先问一句再出主意', '伴侣沟通', ''],
+  ['一天都在忙，哪十分钟留给了自己？', '自我复盘', ''],
+  [
+    '饭桌上想问婚事，怎么给对方留余地？',
+    '代际沟通',
+    '把“什么时候定下来”换成“这方面你愿意和我聊聊吗？”听见拒绝就停下。',
+  ],
+  ['一句“随便”，谁来做决定？', '伴侣沟通', '说出一个偏好、一个可以商量的地方。今晚轮流选一次晚餐。'],
+  ['读完一本书，只带走一个动作', '自我复盘', '选一页，写下明天在哪个场景能试一次。一周后回来看。'],
+  ['成年孩子没回消息，先不连发三条', '代际沟通', '把事实和猜测分开，约好双方都自在的联络方式。'],
+  [
+    '花这笔钱，我们各自在意什么？',
+    '财富关系',
+    '一方想留着备用，一方想陪父母旅行。先各写一句想守护的东西，再商量一个都能接受的小安排。',
+  ],
+];
+cards[0][2] = `【场景】你回家帮爸妈收拾屋子，刚把一把旧椅子拖到门口，身后就传来一句：“别动那个！”你手还搭在椅背上，心里已经有点委屈了。
+【洞察】你想腾出一条好走的路。爸妈在意的，也许是自己的东西，自己还能做主。
+【练习】先把椅子放下，问一句：“这把椅子，你最想把它放在哪儿？”听完再说你的担心：“我怕晚上过道太窄，咱们一起挪挪看？”
+【回看】先从双方都同意的一个角落开始。今天哪怕只挪了半步，也可以停在这里。
+【互动】下次回家，你想先问哪一句？不用讲家里的私事。`;
+cards[1][2] = `【场景】忙了一天，刚进门听到一句“今天真烦”。你马上帮着分析，还没说几句，对方就把门关上了。你明明在帮忙，怎么越说越远？
+【洞察】有时候，两个人想要的帮助不同。你已经在找办法，对方可能还没把那口气喘匀。
+【练习】我会先问：“想让我听一听，还是咱们一起想办法？”如果对方想说，就把手机放下，先听两分钟。等他说完，再问一句：“我听懂了吗？”
+【回看】你也可以说自己现在有点累，另约一个能认真听的时间。
+【互动】换作你，今天更想被听见，还是一起商量？`;
+cards[2][2] = `【场景】夜里打开备忘录，十几件事全都打了勾。可要问今天哪件事让自己有了点精神，反而答不上来。
+【洞察】我也会把一天写成一张成绩单。换个写法，才有机会看清精力都花在了哪里。
+【练习】把纸折一下，左边写一件让你有劲的事，右边写一件让你耗劲的事。再看看明天的日程，能不能给左边那件事留十分钟？也许只是安静读两页书。
+【回看】一周只试这一件事，周末再看看它值不值得留下来。
+【互动】明天的十分钟，你想留给什么？写给自己看就好。`;
+const tools = [
+  [
+    '账号简介',
+    'Susie｜家庭成长陪跑\n从一顿饭、一次倾听、一页复盘开始。每周分享两个可以在家试的小练习。只做成长交流，请勿在评论区留下家庭隐私。',
+  ],
+  [
+    '助理初筛',
+    '你好，这里是 Susie 的运营助理。你想先领一张空白练习卡，还是了解陪跑方式？不用讲具体经历。若想约谈，可以只告诉我方便的时间，并确认是否同意我登记代号、转交教练并按约联系。你随时可以说停。',
+  ],
+  [
+    '每日练习卡',
+    '今天哪一刻让我有了力气？\n我想感谢谁的一件小事？\n哪件事我想换一种做法？\n明天只试哪一个小动作？\n自己保留原文，只分享愿意讨论的部分。',
+  ],
+  [
+    '周回看邀请',
+    '上次约好的小练习，这周试得怎么样？做了一次也可以，没开始也没关系。你想保留什么，想换掉什么？我们再挑一个下周愿意尝试的小动作。',
+  ],
+  [
+    '读书会开场',
+    '今天只读一小段。给自己两分钟，挑一句喜欢的话。愿意的朋友只分享一个想试的动作，也可以跳过。请不要录屏或转述他人的经历。',
+  ],
+  [
+    '文章改编提示词',
+    '只处理我有权公开的文章观点。请给出三个日常场景，选一个写成五段口播，依次是具体动作、一个洞察、一句能试的话、适用边界、低压力提问。保留我的口头表达，标出需核实的出处。不得编造客户、数据、资质或效果。以下仅粘贴已去除隐私的公开观点。',
+  ],
+];
+
+const modelCards = [
+  [
+    '自我关系',
+    '一周只练一个动作',
+    '把“我要更有耐心”改成一次能观察的行动。周末回看一次做到了什么、什么条件帮了忙。',
+  ],
+  [
+    '亲密关系',
+    '先征求倾听的许可',
+    '先问“你想要我听一会儿，还是一起想办法？”互换角色，每人两分钟。谁都可以中途暂停。',
+  ],
+  [
+    '亲子成长',
+    '把命令换成共同选择',
+    '碰到作业迟迟没开始，家长先问“第一步你想自己试，还是希望我陪五分钟？”只记录自己的说法。',
+  ],
+  [
+    '财富关系',
+    '谈一笔开销背后的期待',
+    '各自补全“这笔钱对我意味着……”轮流复述对方在意的事，不急着决定。练习只讨论沟通，不登记资产金额。',
+  ],
+];
+
+
+
+
+const demo = typeof DEMO !== 'undefined';
+const $ = (s) => document.querySelector(s),
+  root = $('#root'),
+  modal = $('#modal');
+if (!modal.showModal) {
+  modal.close = () => modal.removeAttribute('open');
+  Object.defineProperty(modal, 'open', {get: () => modal.hasAttribute('open')});
+}
+const h = (s) =>
+  String(s ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+const btn = (label, cmd, id = '', kind = '') =>
+  `<button type="button" class="${kind}" data-cmd="${cmd}" data-id="${h(id)}">${h(label)}</button>`;
+const tag = (label, kind = '') => `<span class="tag ${kind}">${h(label)}</span>`;
+const empty = (t) => `<p class="empty">${h(t)}</p>`;
+const input = (label, name, value = '', type = 'text', extra = 'required') =>
+  `<label>${label}<input type="${type}" name="${name}" value="${h(value)}" ${extra}></label>`;
+const area = (label, name, value = '', extra = 'required maxlength="240"') =>
+  `<label>${label}<textarea name="${name}" ${extra}>${h(value)}</textarea></label>`;
+const select = (label, name, items, current, extra = '') =>
+  `<label>${label}<select name="${name}" ${extra}>${items.map((i) => `<option ${i === current ? 'selected' : ''}>${h(i)}</option>`).join('')}</select></label>`;
+const tick = (label, name, checked, extra = '') =>
+  `<label class="tick"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${extra}>${h(label)}</label>`;
+const submit = (label) => `<button class="primary" type="submit">${label}</button>`;
+const form = (op, fields, label, id = '') =>
+  `<form data-op="${op}" data-id="${h(id)}">${fields}<footer>${submit(label)}</footer></form>`;
+const box = (heading, content, action = '') =>
+  `<section><header><h2>${heading}</h2>${action}</header>${content}</section>`;
+const pair = (...items) => `<div class="pair">${items.join('')}</div>`;
+const scene = `<svg class="scene" viewBox="0 0 420 200" aria-hidden="true"><circle cx="276" cy="83" r="51" fill="#edb889"/><path fill="#d0d8bc" d="M0 200Q120 103 188 122T420 58V200Z"/><path fill="#a6bba4" d="M30 200Q124 125 228 144T420 98V200Z"/><path fill="#689487" d="M83 200Q221 185 284 150T420 132V200Z"/><path fill="#426f61" d="M220 200Q290 187 354 159T420 169V200Z"/><g fill="none" stroke="#466b5d" stroke-width="2" stroke-linecap="round"><path d="M136 74q9 -2 15 6q2 -9 11 -11m12 -16q9 0 13 6q2 -8 9 -9m-5 39q7 0 10 5q3 -7 10 -8"/></g></svg>`;
+const logo = `<div class="logo"><b>Susie</b><small>家庭成长工作台</small></div>`;
+const tabs = ['今日安排', '家庭档案', '内容排期', '起号工具箱', '练习库', '工作台设置'];
+const sessionChannel = demo ? null : new BroadcastChannel('susie-session');
+if (sessionChannel)
+  sessionChannel.onmessage = () => {
+    if (db) login();
+  };
+let db,
+  role,
+  raw,
+  page = 0,
+  query = '',
+  filter = '',
+  today = day(),
+  timer,
+  idle;
+const coach = () => role === '教练';
+function toast(text) {
+  clearTimeout(timer);
+  $('#toast').textContent = text;
+  $('#toast').classList.add('show');
+  timer = setTimeout(() => $('#toast').classList.remove('show'), 3200);
+}
+function openBox(title, content) {
+  modal.innerHTML = `<header><h2>${h(title)}</h2>${btn('关闭', 'close')}</header>${content}`;
+  if (!modal.open) {
+    if (modal.showModal) modal.showModal();
+    else modal.setAttribute('open', '');
+  }
+  modal.scrollTop = 0;
+}
+function sample() {
+  let d = blank();
+  const run = (op, data) => {
+    d = change(d, '教练', { op, rev: d.rev, ...data });
+  };
+  for (let i = 0; i < 3; i++) {
+    run('post', {
+      title: cards[i][0],
+      source: '原创练习 · ' + cards[i][1],
+      script: cards[i][2],
+      channel: '微信视频号',
+      planned: add(today, [0, 3, -4][i]),
+    });
+    const id = d.posts[d.posts.length-1].id;
+    if (i !== 1) run('submit', { id });
+    if (i === 2) {
+      run('approve', { id, checked: true });
+      run('publish', { id, posted: true });
+      d.posts[d.posts.length-1].published = add(today, -4);
+      d.posts[d.posts.length-1].approved = add(today, -5);
+      run('stats', { id, views: 860, saves: 37, talks: 4, lesson: '下次把练习步骤放在同一张卡上。' });
+    }
+  }
+  for (const [i, alias] of ['青禾', '南风', '山岚', '白露', '晨光'].entries()) {
+    const src = i === 3;
+    run('family', {
+      alias,
+      channel: src ? '微信视频号' : channels[i + 2] || '转介绍',
+      consent: true,
+      owner: i < 3 ? '教练' : '助理',
+      phase: phases[[2, 2, 2, 1, 0][i]],
+      start: i < 3 ? add(today, -45) : '',
+      end: i < 3 ? add(today, i === 2 ? 4 : 90) : '',
+      next: add(today, [-1, 0, 3, 0, 2][i]),
+      action: actions[[4, 3, 5, 2, 1][i]],
+      post: src ? d.posts[2].id : '',
+    });
+    const f = d.families[d.families.length-1];
+    if (i === 0) {
+      f.notes.push({
+        day: add(today, -7),
+        seen: '愿意先停一下再说。',
+        ask: '哪一次停顿最容易？',
+        step: '晚饭时先听两分钟。',
+        minutes: 8,
+      });
+      run('receive', { id: f.id });
+    }
+  }
+  return d;
+}
+function login(setup = false) {
+  modal.close();
+  modal.innerHTML = '';
+  db = role = null;
+  clearTimeout(idle);
+  const pw = (text, name) =>
+    input(text, name, '', 'password', 'required minlength="12" maxlength="128"');
+  root.innerHTML = `<main class="login">${logo}<div class="hero"><h1>${setup ? '创建本机工作台' : '欢迎回来'}</h1>${scene}</div>${box(
+    setup ? '请由教练首次设置' : '登录工作台',
+    setup
+      ? form(
+          'setup',
+          `<p>设置两个不同的密码，每个至少 12 位。请妥善保管，只在受控电脑使用。此处不提供密码找回。</p>` +
+            pw('教练密码', 'primary') +
+            pw('助理密码', 'helper'),
+          '创建本机账户',
+        )
+      : form('login', select('身份', 'role', ['教练', '助理']) + pw('密码', 'password'), '进入工作台'),
+  )}</main>`;
+}
+async function send(x) {
+  if (demo) {
+    if (x.op === 'switch') role = coach() ? '助理' : '教练';
+    else if (x.op !== 'load') raw = change(raw, role, { rev: db.rev, ...x });
+    return { db: view(raw, role), role };
+  }
+  const res = await fetch('/api', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ rev: db?.rev, ...x }),
+  });
+  const out = await res.json();
+  if (res.status === 401) login();
+  if (!res.ok) throw Error(out.error);
+  return out;
+}
+async function update(x) {
+  const out = await send(x);
+  if (['logout', 'login'].includes(x.op)) sessionChannel?.postMessage('session-changed');
+  if (out.login) {
+    page = 0;
+    keyword = topic = query = filter = '';
+    login(out.setup);
+    if (x.op === 'setup') toast('已创建，请登录');
+    return;
+  }
+  if (!demo && (!db || x.op === 'login')) {
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      login();
+      toast('会话已结束，请重新登录');
+    }, 30 * 60000);
+  }
+  db = out.db;
+  role = out.role;
+  modal.close();
+  modal.innerHTML = '';
+  render();
+  if (!['load', 'login', 'switch'].includes(x.op)) toast('已保存');
+}
+function row(f, caption, detail = '') {
+  return `<button class="row" data-cmd="family" data-id="${h(f.id)}"><span class="avatar">${h([...f.alias][0])}</span><span class="grow"><strong>${h(f.alias)}</strong><small>${h(caption)}</small></span>${detail}</button>`;
+}
+function dueTag(d) {
+  return tag(
+    d < today ? '逾期 ' + d.slice(5) : d === today ? '今天' : d.slice(5),
+    d < today ? 'hot' : '',
+  );
+}
+function postRow(p) {
+  return `<button class="row" data-cmd="post" data-id="${h(p.id)}"><span class="grow"><strong>${h(p.title)}</strong><small>${h(p.channel)} · ${h(p.published || p.planned)}</small></span>${tag(p.stage, p.stage === '待审核' ? 'warm' : '')}</button>`;
+}
+function home() {
+  const q = queues(db, today),
+    count = q.running.length;
+  const upcoming = db.families
+    .filter((f) => live(f) && f.next > today && f.next <= add(today, 7))
+    .sort((a, b) => a.next.localeCompare(b.next));
+  const week = db.families.map((f) => (f.notes || []).filter((a) => a.day >= add(today, -6)));
+  const minute = week.flat().reduce((s, a) => s + a.minutes, 0);
+  const weekly = coach()
+    ? box(
+        '近七天的点评',
+        `<p>回应了 ${week.filter((a) => a.length).length} 户，共 ${week.flat().length} 份点评，用时 ${minute} 分钟。</p><small>按保留的点评记录统计，含暂停和结项家庭。</small>`,
+      )
+    : '';
+  const ready = db.posts.filter(
+    (p) =>
+      (p.stage !== '已发布' && p.planned <= today) ||
+      (p.published && !p.stats && add(p.published, 3) <= today),
+  );
+  return `<div class="hero"><div><small>${today.replaceAll('-', ' / ')}　星期${'日一二三四五六'[new Date(today).getUTCDay()]}</small><h1>今天，先听谁说？</h1><p>${q.due.length ? '有 ' + q.due.length + ' 户到了约定时间。' : '今天的跟进已安排妥当。'}${q.pending.length ? '还有 ' + q.pending.length + ' 份复盘等回应。' : ''}</p>${btn('＋ 登记家庭', 'family', '', 'primary')}</div>${scene}</div>
+  <div class="metrics">${[
+    ['在陪家庭', count + ' / ' + db.cap, count >= db.cap ? '已达或超过容量' : '同时在陪上限'],
+    ['到期跟进', q.due.length, '含逾期 ' + q.due.filter((f) => f.next < today).length + ' 户'],
+    ['待点评', q.pending.length, coach() ? '近七日 ' + minute + ' 分钟' : '由教练回复'],
+    ['待审核', q.review.length, '内容稿件'],
+  ]
+    .map(
+      ([label, n, t], i) =>
+        `<button data-cmd="metric" data-id="${i}"><small>${label}</small><b>${n}</b><small>${t}</small></button>`,
+    )
+    .join('')}</div>
+  <div class="columns"><div>
+  ${box('今天要联系', q.due.map((f) => row(f, f.owner + ' · ' + f.action, dueTag(f.next))).join('') || empty('没有到期跟进'), btn('全部家庭', 'nav', 1))}
+  ${box('未来七天', upcoming.map((f) => row(f, f.owner + ' · ' + f.action, dueTag(f.next))).join('') || empty('暂无新约定'))}
+  ${box('服务期提醒', q.ending.map((f) => row(f, '到期日 ' + f.end, tag('阶段回顾', 'warm'))).join('') || empty('七天内没有服务期到期'))}</div>
+  <div>${box('等待点评', q.pending.map((f) => row(f, f.pending + ' 收到', tag('待点评', 'warm'))).join('') || empty('暂时没有待点评复盘'))}
+  ${box('稿件与回填', [...new Set([...q.review, ...ready])].map(postRow).join('') || empty('没有待审核或到期内容'), btn('查看排期', 'nav', 2))}
+  ${weekly}
+  ${box('本周练习', '<h3>一次只试一件事</h3><p>把今天做对的一件事写下来。下次想换个做法的，又是哪一件？</p>' + btn('复制每日练习卡', 'copy', 2, 'soft'))}</div></div>`;
+}
+function families() {
+  return box(
+    '家庭档案',
+    `<div class="pair"><label>查找代号或渠道<input id="find" placeholder="输入关键词" value="${h(query)}"></label>${select('筛选阶段', 'filter', ['全部', ...phases, '停止联系', '到期跟进', '待点评'], filter, 'id="filter"')}</div><div id="results"></div>`,
+    btn('＋ 登记家庭', 'family', '', 'primary'),
+  );
+}
+function results() {
+  const q = queues(db, today);
+  const list = db.families.filter(
+    (f) =>
+      (f.alias + f.channel).toLowerCase().includes(query.toLowerCase()) &&
+      (!filter ||
+        filter === '全部' ||
+        (filter === '停止联系'
+          ? !f.consent
+          : filter === '待点评'
+            ? q.pending.includes(f)
+            : filter === '到期跟进'
+              ? q.due.includes(f)
+              : filter === f.phase && f.consent)),
+  );
+  $('#results').innerHTML =
+    list
+      .map((f) =>
+        row(
+          f,
+          [f.channel, f.owner, f.action, f.next].filter(Boolean).join(' · '),
+          tag(f.consent ? f.phase : '停止联系'),
+        ),
+      )
+      .join('') || empty('没有匹配的家庭');
+}
+function family(f) {
+  const locked = f && !coach() && phases.indexOf(f.phase) > 1;
+  const posts = db.posts.filter((p) => p.stage === '已发布');
+  const data =
+    `<p>${demo ? "演示请用虚构代号。" : "仅用约定代号。"}姓名、联系方式、日记原文和家庭隐私请留在原渠道。</p>` +
+    pair(
+      input(
+        '家庭代号',
+        'alias',
+        f?.alias,
+        'text',
+        'required maxlength="24" ' + (locked ? 'readonly' : ''),
+      ),
+      select('渠道', 'channel', channels, f?.channel),
+    ) +
+    `<label>来源作品（可选，须与渠道一致）<select name="post"><option value="">不关联</option>${posts.map((p) => `<option value="${h(p.id)}" ${p.id === f?.post ? 'selected' : ''}>${h(p.title)}</option>`).join('')}</select></label>` +
+    pair(
+      select('阶段', 'phase', coach() ? phases : locked ? [f.phase] : phases.slice(0, 2), f?.phase),
+      select('负责人', 'owner', ['助理', '教练'], f?.owner),
+    ) +
+    tick('已获联系许可，取消后停止跟进并清除待点评标记', 'consent', f?.consent) +
+    pair(
+      input('服务开始', 'start', f?.start, 'date', locked ? 'readonly' : ''),
+      input('服务结束', 'end', f?.end, 'date', locked ? 'readonly' : ''),
+    ) +
+    pair(
+      select('下一步', 'action', actions, f?.action),
+      input('下次日期', 'next', f?.next || today, 'date', ''),
+    );
+  let review = '';
+  if (active(f || {})) {
+    const last = f.notes?.[0];
+    review = `<div class="notice">${tag(f.pending ? '待点评' : '陪跑中')} ${last ? '上次微行动 · ' + h(last.step) : ''}
+    <div class="bar">${!f.pending ? btn('登记收到复盘', 'receive', f.id, 'primary') : coach() ? btn('写点评', 'reply', f.id, 'primary') : '由教练处理'}${btn('复制回看邀请', 'copy', 3)}</div></div>`;
+  }
+  const history = f
+    ? `<h3>进度记录</h3>${f.history.map((a) => `<p>${h(a.day)}　${h(a.text)}</p>`).join('')}${coach() ? `<h3>教练点评</h3>${f.notes.map((n, i) => `<article><small>${h(n.day)} · ${n.minutes} 分钟</small><p>${h([n.seen, n.ask, n.step].join('\n'))}</p>${btn('复制点评', 'note', f.id + '-' + i)}</article>`).join('') || empty('暂无记录')}${btn('删除本户及全部点评', 'remove', f.id, 'danger')}` : ''}`
+    : '';
+  openBox(f ? f.alias : '登记家庭', review + form('family', data, '保存档案', f?.id) + history);
+}
+function reply(f) {
+  openBox(
+    '回应 ' + f.alias,
+    form(
+      'reply',
+      `<p>只写去标识的练习摘要。保存后可在档案中复制，需本人确认发送。</p>` +
+        (f.notes.length ? `<p>上次约定 · ${h(f.notes[0].step)}</p>` : '') +
+        area('我看见的具体行动', 'seen') +
+        area('一个开放问题', 'ask') +
+        area('下周只试这件事', 'step', '', 'required maxlength="180"') +
+        pair(
+          input('点评用时（分钟）', 'minutes', '', 'number', 'min="1" max="720" required'),
+          input('下次回看', 'next', add(today, 7), 'date'),
+        ),
+      '保存点评并更新约定',
+      f.id,
+    ),
+  );
+}
+
+function media() {
+  const list = [...db.posts].sort((a, b) =>
+    (a.published || a.planned).localeCompare(b.published || b.planned),
+  );
+  const published = list.filter((p) => p.stage === '已发布').reverse();
+  return (
+    box(
+      '内容排期',
+      `<p>按北京时间连续排列。这里只登记进度，不会替你发送到平台。</p><div class="bar">${btn('从八个选题开始', 'nav', 3, 'soft')}${btn('从文章拆稿', 'adapt')}</div>` +
+        (list
+          .filter((p) => p.stage !== '已发布')
+          .map(postRow)
+          .join('') || empty('没有待发稿件')),
+      btn('＋ 写稿', 'newpost', '', 'primary'),
+    ) +
+    box(
+      '发布复盘',
+      published
+        .map((p) => {
+          const s = p.stats;
+          return `<article>${postRow(p)}<p>${s ? `播放 ${s.views}　收藏 ${s.saves}　有效对话 ${s.talks}　每千播放对话 ${s.views ? ((s.talks * 1000) / s.views).toFixed(1) : '—'}` : add(p.published, 3) + ' 回填数据'}　关联家庭 ${db.families.filter((f) => f.post === p.id).length} 户</p>${s ? `<p>下次 · ${h(s.lesson)}</p>` : ''}</article>`;
+        })
+        .join('') || empty('在平台手动发布后，打开已核准稿件登记。'),
+    )
+  );
+}
+function post(p) {
+  const id = p.id;
+  const verbs = {
+    草稿: btn('提交审核', 'submit', id, 'primary'),
+    待审核: coach() ? btn('审核稿件', 'audit', id, 'primary') : '等待教练核准',
+    已核准: btn('登记发布', 'publish', id, 'primary'),
+    已发布: btn('填写复盘', 'stats', id, 'primary'),
+  };
+  openBox(
+    p.title,
+    `<p>${tag(p.stage)}　${h(p.channel)} · ${h(p.published || p.planned)}</p><p>来源 · ${h(p.source || '待补充')}</p>${p.comment ? `<p class="notice">修改意见 · ${h(p.comment)}</p>` : ''}<article>${h(p.script || '待补充正文')}</article>
+  <div class="bar">${verbs[p.stage]}${p.stage !== '已发布' ? btn('编辑', 'edit', id) : ''}${btn('复制正文', 'script', id)}${btn('另起一稿', 'clone', id)}</div>`,
+  );
+}
+function editor(p = {}) {
+  openBox(
+    p.id ? '修改后需重新送审' : '新稿件',
+    form(
+      'post',
+      input('标题', 'title', p.title, 'text', 'required maxlength="80"') +
+        pair(
+          select('渠道', 'channel', channels.slice(1), p.channel),
+          input('计划日期', 'planned', p.planned || today, 'date'),
+        ) +
+        input(
+          '出处或原创说明',
+          'source',
+          p.source,
+          'text',
+          'maxlength="160" placeholder="公开文章原题、日期、许可范围"',
+        ) +
+        area('正文 · 不写真实家庭经历', 'script', p.script, 'rows="10" maxlength="4000"') +
+        `<small>编辑已送审或已核准稿件会撤下原有审核状态。</small>`,
+      '保存草稿',
+      p.id,
+    ),
+  );
+}
+function adapt() {
+  openBox(
+    '从公众号文章拆稿',
+    form(
+      'adapt',
+      `<p>只提取已获授权的公开观点。下列五段会在本地拼成初稿。</p>` +
+        input('视频标题', 'title') +
+        input('文章标题、日期和授权范围', 'source') +
+        ['一个熟悉的生活场景', '文章的核心洞察', '可以试的一句话', '适用边界或回看问题', '结尾互动']
+          .map((s, i) => area(s, 'a' + i))
+          .join(''),
+      '生成可编辑初稿',
+    ),
+  );
+}
+function toolkit() {
+  return (
+    box(
+      '视频号起步 · ' + db.checks.length + ' / 8',
+      form(
+        'checks',
+        checklist.map((text, i) => tick(text, 't' + i, db.checks.includes(i))).join(''),
+        '保存进度',
+      ),
+    ) +
+    box(
+      '第一个月 · 每周两条',
+      `<p>前三条已写成试拍稿。后五条保留提纲，按真实反馈再展开。</p>` +
+        cards
+          .map(
+            ([title, topic], i) =>
+              `<button class="row" data-cmd="card" data-id="${i}"><span class="avatar">0${i + 1}</span><span class="grow"><strong>${h(title)}</strong><small>第 ${1 + Math.floor(i / 2)} 周 · ${topic}</small></span>${tag(i < 3 ? '试拍稿' : '提纲')}</button>`,
+          )
+          .join(''),
+    ) +
+    box(
+      '常用文案',
+      tools
+        .map(
+          ([title, content], i) =>
+            `<details><summary>${title}</summary><p>${h(content)}</p>${btn('复制', 'copy', i, 'soft')}</details>`,
+        )
+        .join(''),
+    )
+  );
+}
+
+let topic = '',
+  keyword = '';
+function library() {
+  return box(
+    '家庭成长练习库',
+    `<p>助理可读，只放原创或已授权的通用练习。家庭点评和真实故事请勿放入。</p>
+  ${pair(select('按关系筛选', 'topic', ['全部', ...topics], topic, 'id="topic"'), input('搜索练习', 'keyword', keyword, 'search', 'id="keyword"'))}
+  <div id="lessons"></div>`,
+    coach() ? btn('＋ 新练习', 'lesson', '', 'primary') : '',
+  );
+}
+function libraryResults() {
+  const list = [
+    ...db.library,
+    ...modelCards.map(([topic, title, practice], i) => ({
+      id: 'm' + i,
+      topic,
+      title,
+      practice,
+      source: '原创示范',
+    })),
+  ];
+  $('#lessons').innerHTML =
+    list
+      .filter(
+        (a) =>
+          (!topic || topic === '全部' || a.topic === topic) &&
+          (a.title + a.practice + a.source).includes(keyword),
+      )
+      .map(
+        (a) =>
+          `<article>${tag(a.topic)}<h3>${h(a.title)}</h3><p>${h(a.practice)}</p><small>${h(a.source)}</small>
+    <div class="bar">${btn('转为新稿', 'draftLesson', a.id, 'soft')}${btn('复制练习', 'copyLesson', a.id)}
+    ${coach() && !a.id.startsWith('m') ? btn('修改', 'lesson', a.id) + btn('删除', 'dropLesson', a.id, 'danger') : ''}</div></article>`,
+      )
+      .join('') || empty('没有匹配的练习');
+}
+function lessonEditor(a = {}) {
+  openBox(
+    '编辑练习卡',
+    form(
+      'lesson',
+      select('关系主题', 'topic', topics, a.topic) +
+        input('练习标题', 'title', a.title) +
+        input('授权来源或原创说明', 'source', a.source) +
+        area('通用练习 · 助理也可查看', 'practice', a.practice, 'required rows="6" maxlength="1200"'),
+      '保存练习',
+      a.id,
+    ),
+  );
+}
+function settings() {
+  return (
+    box(
+      '使用范围',
+      `<p>${demo ? '合成数据演示，可随时切换身份。刷新即重置，请勿录入真人资料。' : '本机版仅限受控电脑使用，30 分钟后请重新登录。切换使用者前请退出。电脑管理员可读取本机数据库。'}</p><p>只登记成人家庭代号和去标识的练习摘要。需要紧急帮助或专业支持时，请转由相应人员处理。本工具不提供医疗服务与实时值守。</p>`,
+    ) +
+    (coach()
+      ? box(
+          '工作量',
+          form(
+            'limit',
+            input(
+              '同时在陪提醒上限（试用值，可调整）',
+              'cap',
+              db.cap,
+              'number',
+              'required min="1" max="500"',
+            ),
+            '保存上限',
+          ),
+        ) +
+        (!demo
+          ? box(
+              '加密备份',
+              `<p>备份含全部家庭与点评，请单独保管密码。仅在全新工作台恢复，不覆盖现有记录。备份不含登录密码。</p>` +
+                form(
+                  'backup',
+                  input(
+                    '新备份密码（至少 12 位）',
+                    'password',
+                    '',
+                    'password',
+                    'required minlength="12" maxlength="128"',
+                  ),
+                  '下载加密备份',
+                ) +
+                (db.rev === 0
+                  ? form(
+                      'restore',
+                      input('选择本机备份', 'archive', '', 'file') +
+                        input('原备份密码', 'password', '', 'password'),
+                      '恢复到空库',
+                    )
+                  : ''),
+            )
+          : '') +
+        box(
+          '最近操作',
+          db.log
+            .slice(0, 30)
+            .map(
+              (a) =>
+                `<p>${new Date(a.time).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })} · ${h(a.role)} · ${h(a.event)}</p>`,
+            )
+            .join('') || empty('暂无操作'),
+        )
+      : '')
+  );
+}
+function render() {
+  today = day();
+  root.innerHTML = `<aside>${logo}<nav>${tabs.map((t, i) => btn(t, 'nav', i, i === page ? 'selected' : '')).join('')}</nav><div class="identity">${tag(role)}${demo ? btn('切换身份', 'switch') : btn('退出', 'logout')}</div></aside>
+  <main><header><strong>${tabs[page]}</strong><small>${demo ? '模拟数据 · 刷新重置' : '本机工作台 · 北京时间'}　${demo ? btn('重置演示', 'reset') : btn('刷新数据', 'load')}</small></header>${[home, families, media, toolkit, library, settings][page]()}</main>`;
+  if (page === 1) results();
+  if (page === 4) libraryResults();
+}
+function go(n, value = '') {
+  page = n;
+  query = '';
+  filter = value;
+  render();
+  window.scrollTo(0, 0);
+}
+async function copy(s) {
+  try {
+    await navigator.clipboard.writeText(s);
+    toast('已复制');
+  } catch {
+    openBox('请手动复制', area('文字', 'copy', s, 'readonly rows="12"'));
+    modal.querySelector('textarea').select();
+  }
+}
+async function click(cmd, id) {
+  const p = db?.posts.find((a) => a.id === id),
+    f = db?.families.find((a) => a.id === id);
+  switch (cmd) {
+    case 'reset':
+      if (confirm('清除本次演示操作并重置？')) location.reload();
+      return;
+    case 'nav':
+      return go(+id);
+    case 'metric':
+      return id === '3' ? go(2) : go(1, ['陪跑中', '到期跟进', '待点评'][+id]);
+    case 'close':
+      modal.close();
+      modal.innerHTML = '';
+      return;
+    case 'family':
+      return family(f);
+    case 'reply':
+      return reply(f);
+    case 'remove':
+      if (!confirm('永久删除这个家庭的档案、进度和点评？历史备份需另行清理。')) return;
+      break;
+    case 'copy':
+      return copy(tools[id][1]);
+    case 'note': {
+      const [key, i] = id.split('-'),
+        n = db.families.find((a) => a.id === key).notes[i];
+      return copy([n.seen, n.ask, n.step].join('\n'));
+    }
+    case 'card':
+      return editor({
+        title: cards[id][0],
+        source: '原创练习 · ' + cards[id][1],
+        script: cards[id][2],
+        planned: add(today, Math.floor(id / 2) * 7 + (id % 2) * 3),
+      });
+    case 'post':
+      return post(p);
+    case 'adapt':
+      return adapt();
+    case 'newpost':
+      return editor();
+    case 'lesson':
+      return lessonEditor(db.library.find((a) => a.id === id));
+    case 'copyLesson':
+    case 'draftLesson': {
+      const [topic, title, practice] = modelCards[id.slice(1)] || [];
+      const a = id.startsWith('m')
+        ? { topic, title, practice, source: '原创示范' }
+        : db.library.find((a) => a.id === id);
+      if (cmd === 'copyLesson') return copy(a.practice);
+      return editor({ title: a.title, source: a.source, script: a.practice });
+    }
+    case 'dropLesson':
+      if (!confirm('删除练习卡？已创建的独立稿件将保留。')) return;
+      break;
+    case 'edit':
+      return editor(p);
+    case 'clone':
+      return editor({ ...p, id: '', planned: today });
+    case 'script':
+      return copy(p.script);
+    case 'audit':
+      return openBox(
+        '教练审核',
+        `<h3>${h(p.title)}</h3><p>${h(p.source)}</p><article>${h(p.script)}</article>` +
+          form(
+            'approve',
+            tick('已确认权利、出处和表述，没有可识别家庭信息或疗效承诺', 'checked', false, 'required'),
+            '核准稿件',
+            id,
+          ) +
+          form('return', area('或填写退回意见', 'comment'), '退回修改', id),
+      );
+    case 'publish':
+      return openBox(
+        '登记今天发布的作品',
+        form(
+          'publish',
+          tick('我已在平台手动发布此稿，登记日期为 ' + today, 'posted', false, 'required'),
+          '确认登记',
+          id,
+        ),
+      );
+    case 'stats':
+      return openBox(
+        '发布复盘',
+        form(
+          'stats',
+          ['播放', '收藏', '有效对话']
+            .map((s, i) => {
+              const name = ['views', 'saves', 'talks'][i];
+              return input(s, name, p.stats?.[name], 'number', 'min="0" required');
+            })
+            .join('') + area('下次调整', 'lesson', p.stats?.lesson, 'required maxlength="200"'),
+          '保存数据',
+          id,
+        ),
+      );
+  }
+  await update({ op: cmd, id });
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-cmd]');
+  if (!b) return;
+  b.disabled = true;
+  try {
+    await click(b.dataset.cmd, b.dataset.id);
+  } catch (err) {
+    message(err);
+  } finally {
+    b.disabled = false;
+  }
+});
+function message(err) {
+  if (!modal.open) return toast(err.message);
+  let el = modal.querySelector('[role="alert"]');
+  if (!el) {
+    el = document.createElement('div');
+    el.setAttribute('role', 'alert');
+    modal.append(el);
+  }
+  el.textContent = err.message;
+  el.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'topic') {
+    topic = e.target.value;
+    libraryResults();
+  }
+  if (e.target.id === 'keyword') {
+    keyword = e.target.value;
+    libraryResults();
+  }
+  if (e.target.id === 'find') {
+    query = e.target.value;
+    results();
+  }
+  if (e.target.id === 'filter') {
+    filter = e.target.value;
+    results();
+  }
+});
+document.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const el = e.target,
+    data = new FormData(el),
+    x = { ...el.dataset, ...Object.fromEntries(data) };
+  for (const n of ['consent', 'posted', 'checked']) x[n] = data.has(n);
+  const button = el.querySelector('[type="submit"]');
+  button.disabled = true;
+  try {
+    if (x.op === 'adapt')
+      return editor({
+        ...x,
+        script: ['场景', '洞察', '练习', '回看', '互动']
+          .map((a, i) => '【' + a + '】' + x['a' + i])
+          .join('\n'),
+      });
+    if (x.op === 'checks') x.items = checklist.flatMap((_, i) => (data.has('t' + i) ? [i] : []));
+    if (x.op === 'backup') {
+      const { archive } = await send(x);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([archive]));
+      a.download = 'susie-' + today + '.bak';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      el.reset();
+      return;
+    }
+    if (x.op === 'restore') x.archive = await x.archive.text();
+    await update(x);
+    if (x.op === 'family') {
+      go(1);
+    }
+    if (x.op === 'lesson') {
+      topic = keyword = '';
+      go(4);
+    }
+    if (x.op === 'reply') family(db.families.find((a) => a.id === x.id));
+    if (x.op === 'post') {
+      go(2);
+      post(db.posts.find((a) => a.id === (x.id || String(db.rev))));
+    }
+  } catch (err) {
+    message(err);
+  } finally {
+    button.disabled = false;
+  }
+});
+if (demo) {
+  raw = sample();
+  role = '教练';
+}
+update({ op: 'load' }).catch(message);
+
+</script></body>
+</html>
